@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #EEF7FF; /* Consistent light blue-gray background */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #4D869C; /* Consistent dark blue for the main title */
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1); /* Clean, subtle shadow */
+            letter-spacing: 1px;
+            font-size: 2.5em;
+        }
+
+        h3 {
+            color: #7AB2B2; /* Teal for subheadings */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .container {
+            background-color: #FFFFFF;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            text-align: left;
+        }
+
+        .section-container {
+            border: 1px solid #CDE8E5; /* Light mint border for consistency */
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 8px 0; /* Adjusted spacing for readability */
+            font-weight: 500;
+            color: #333;
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            box-shadow: none; /* Removed shadow as container has one */
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left; /* Left-aligned for better readability of subject names */
+            border-bottom: 1px solid #CDE8E5; /* Light mint border */
+            color: #333;
+        }
+        
+        td:last-child, th:last-child {
+            text-align: center; /* Center-align the marks column */
+        }
+
+        th {
+            background-color: #4D869C; /* Dark blue table header */
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #EEF7FF; /* Subtle striping using body background color */
+        }
+
+        tr:hover {
+            background-color: #CDE8E5; /* Mint green hover effect */
+            transition: background-color 0.3s;
+        }
+
+        a.logout-link {
+            color: #7AB2B2; /* Teal for the logout link */
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        a.logout-link:hover {
+            color: #4D869C; /* Darker blue on hover */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<h2>Student Dashboard</h2>
+<div th:if="${student}" class="container">
+    <div class="section-container">
+        <h3>Personal Information</h3>
+        <p><strong>Name:</strong> <span th:text="${student.name}"></span></p>
+        <p><strong>Roll No:</strong> <span th:text="${student.rollNo}"></span></p>
+        <p><strong>Department:</strong> <span th:text="${student.department}"></span></p>
+    </div>
+
+    <div class="section-container">
+        <h3>Marks</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+            </thead>
+            <tbody>
+    <tr><td>Operating System</td><td th:text="${student.marks.os != null ? student.marks.os : '-'}"></td></tr>
+    <tr><td>DSA</td><td th:text="${student.marks.dsa != null ? student.marks.dsa : '-'}"></td></tr>
+    <tr><td>Java</td><td th:text="${student.marks.javaMarks != null ? student.marks.javaMarks : '-'}"></td></tr>
+    <tr><td>C++</td><td th:text="${student.marks.cpp != null ? student.marks.cpp : '-'}"></td></tr>
+    <tr><td>Python</td><td th:text="${student.marks.python != null ? student.marks.python : '-'}"></td></tr>
+    <tr><td>Computer Networks</td><td th:text="${student.marks.cn != null ? student.marks.cn : '-'}"></td></tr>
+    <tr><td>Maths</td><td th:text="${student.marks.maths != null ? student.marks.maths : '-'}"></td></tr>
+    <tr><td>OOSE</td><td th:text="${student.marks.oose != null ? student.marks.oose : '-'}"></td></tr>
+    <tr><td>Aptitude</td><td th:text="${student.marks.aptitude != null ? student.marks.aptitude : '-'}"></td></tr>
+    <tr><td>System Design</td><td th:text="${student.marks.systemDesign != null ? student.marks.systemDesign : '-'}"></td></tr>
+</tbody>
+
+        </table>
+    </div>
+
+    <div class="section-container">
+        <h3>Results</h3>
+        <p><strong>Total:</strong> <span th:text="${student.total}"></span></p>
+        <p><strong>Average:</strong> <span th:text="${student.average}"></span></p>
+        <p><strong>Percentage:</strong> <span th:text="${student.percentage}"></span> %</p>
+        <p><strong>GPA:</strong> <span th:text="${student.gpa}"></span></p>
+        <p><strong>Grade:</strong> <span th:text="${student.gradeLetter}"></span></p>
+    </div>
+</div>
+<a th:href="@{/logout}" class="logout-link">Logout</a>
+</body>
+</html>

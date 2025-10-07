@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${student.id} != null ? 'Edit Student' : 'Add Student'"></title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            /* THEME: Consistent light blue background */
+            background-color: #EEF7FF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            /* THEME: Dark blue for main headings */
+            color: #4D869C;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        form {
+            background-color: #FFFFFF;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px; /* Slightly wider to accommodate 3 columns */
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr; /* Default to single column */
+        }
+
+        form > h3 {
+            grid-column: 1 / -1;
+            text-align: center;
+            /* THEME: Teal for subheadings */
+            color: #7AB2B2;
+            margin-top: 0;
+            margin-bottom: 0;
+            font-weight: 600;
+            border-bottom: 1px solid #CDE8E5;
+            padding-bottom: 15px;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            font-weight: 600;
+            /* THEME: Dark blue for labels */
+            color: #4D869C;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 8px;
+            /* THEME: Light mint for borders */
+            border: 1px solid #CDE8E5;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 16px;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            /* THEME: Teal border and glow on focus */
+            border-color: #7AB2B2;
+            box-shadow: 0 0 0 3px rgba(122, 178, 178, 0.25);
+        }
+
+        .button-wrapper {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        button[type="submit"] {
+            /* THEME: Teal for the primary button */
+            background-color: #7AB2B2;
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: 600;
+        }
+
+        button[type="submit"]:hover {
+            /* THEME: Darker blue on hover */
+            background-color: #4D869C;
+            transform: translateY(-2px);
+        }
+
+        p.back-link {
+            margin-top: 20px;
+        }
+
+        a {
+            /* THEME: Teal for links */
+            color: #7AB2B2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            /* THEME: Darker blue on hover */
+            color: #4D869C;
+            text-decoration: underline;
+        }
+
+        /* Layout adjustments for main info and marks sections */
+        .personal-info {
+            grid-column: 1 / -1;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .marks-section {
+            grid-column: 1 / -1;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+    </style>
+</head>
+<body>
+
+<h2 th:text="${student.id} != null ? 'Edit Student' : 'Add Student'"></h2>
+
+<form th:action="${student.id} != null ? @{/teacher/student/update/{id}(id=${student.id})} : @{/teacher/student/add}" th:object="${student}" method="post">
+
+    <div class="personal-info">
+        <div><label>Name: <input type="text" th:field="*{name}"/></label></div>
+        <div><label>Roll No: <input type="text" th:field="*{rollNo}"/></label></div>
+        <div><label>Email: <input type="email" th:field="*{email}"/></label></div>
+        <div><label>Department: <input type="text" th:field="*{department}"/></label></div>
+    </div>
+
+    <h3>Marks</h3>
+    <div class="marks-section">
+        <div><label>Operating System: <input type="number" th:field="*{marks.os}"/></label></div>
+        <div><label>DSA: <input type="number" th:field="*{marks.dsa}"/></label></div>
+        <div><label>Java: <input type="number" th:field="*{marks.javaMarks}"/></label></div>
+        <div><label>C++: <input type="number" th:field="*{marks.cpp}"/></label></div>
+        <div><label>Python: <input type="number" th:field="*{marks.python}"/></label></div>
+        <div><label>Computer Networks: <input type="number" th:field="*{marks.cn}"/></label></div>
+        <div><label>Maths: <input type="number" th:field="*{marks.maths}"/></label></div>
+        <div><label>OOSE: <input type="number" th:field="*{marks.oose}"/></label></div>
+        <div><label>Aptitude: <input type="number" th:field="*{marks.aptitude}"/></label></div>
+        <div><label>System Design: <input type="number" th:field="*{marks.systemDesign}"/></label></div>
+    </div>
+
+    <div class="button-wrapper">
+        <button type="submit">Save Changes</button>
+    </div>
+</form>
+
+<p class="back-link"><a th:href="@{/teacher/dashboard}">Back to Dashboard</a></p>
+
+</body>
+</html>

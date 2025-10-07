@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            /* Using the lightest blue for the background */
+            background-color: #EEF7FF;
+            color: #333; /* Standard dark text for readability */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            /* Using the darkest blue for the main heading */
+            color: #4D869C;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+            font-size: 2.5em;
+        }
+
+        a {
+            /* Teal for all interactive links */
+            color: #7AB2B2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            /* Darkest blue on hover for clear feedback */
+            color: #4D869C;
+            text-decoration: underline;
+        }
+
+        .success-message {
+            /* Light mint for the background of the success message */
+            background-color: #CDE8E5;
+            color: #4D869C; /* Dark blue text for high contrast */
+            border: 1px solid #7AB2B2; /* Teal border */
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            /* Clean white for the main content container */
+            background-color: #FFFFFF;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            /* Light mint for the table borders */
+            border-bottom: 1px solid #CDE8E5;
+        }
+
+        th {
+            /* Dark blue for the table header background */
+            background-color: #4D869C;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            /* Using the body background for subtle row striping */
+            background-color: #EEF7FF;
+        }
+
+        tr:hover {
+            /* Light mint for the row hover effect */
+            background-color: #CDE8E5;
+            transition: background-color 0.3s;
+        }
+
+        .logout-link {
+            margin-top: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<h2>Teacher Dashboard</h2>
+
+<div th:if="${newStudentPassword}" class="success-message">
+    <p>Student successfully added! The temporary password for <strong th:text="${newStudentRollNo}"></strong> is: <strong th:text="${newStudentPassword}"></strong></p>
+    <p>Please provide this password to the student immediately.</p>
+</div>
+
+<div class="container">
+    <p><a th:href="@{/teacher/student/add}">Add New Student</a></p>
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Department</th>
+            <th>Total</th>
+            <th>Grade</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${students}">
+            <td th:text="${s.name}"></td>
+            <td th:text="${s.rollNo}"></td>
+            <td th:text="${s.department}"></td>
+            <td th:text="${s.total}"></td>
+            <td th:text="${s.gradeLetter}"></td>
+            <td><a th:href="@{'/teacher/student/edit/' + ${s.id}}">Edit</a> | <a th:href="@{'/teacher/student/delete/' + ${s.id}}" onclick="return confirm('Delete student?');">Delete</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<a th:href="@{/logout}" class="logout-link">Logout</a>
+</body>
+</html>
